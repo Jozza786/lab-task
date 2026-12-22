@@ -1,0 +1,39 @@
+html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+
+/* Hero: Flexbox centres the content */
+.hero {
+  position: relative;
+  min-height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  background: url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600") center/cover;
+}
+/* Dark overlay */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+.hero-content { position: relative; } /* keeps text above the overlay */
+
+.trainer { transition: box-shadow 0.3s; }
+.trainer:hover { box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); }
+.trainer img { aspect-ratio: 1; object-fit: cover; filter: grayscale(100%); transition: filter 0.3s; }
+.trainer:hover img { filter: grayscale(0); }
+
+.join { max-width: 450px; }
+.error { display: block; color: red; margin-bottom: 8px; }
+
+/* Coloured line on top of footer */
+footer::after {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 4px;
+  margin: 10px auto 0;
+  background: #ffc107;
+}
